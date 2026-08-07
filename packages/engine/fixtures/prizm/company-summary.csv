@@ -1,0 +1,4 @@
+company_id,company_name,assessment_date,public_consent,company_aci_weighted_by_value,company_aci_weighted_by_labor,total_annual_value,total_labor_cost,process_count,top_process_1,top_value_1,top_process_2,top_value_2,top_process_3,top_value_3,,,process_name,annual_value
+1312,DemoCo,46009,N,64.3064826,63.15321337,705828,778000,3,Ticket Intake & Categorization,332928,Sales Order Entry,332928,Account Reconciliation,111780,,,Ticket Intake & Categorization,332928
+,,,,,,,,,,,,,,,,,Sales Order Entry,261120
+,,,,,,,,,,,,,,,,,Account Reconciliation,111780

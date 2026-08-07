@@ -1,0 +1,2 @@
+-- Local development intentionally starts without tenant or user data.
+-- Use an explicit test helper or Studio to create identities; never seed production-like client data.

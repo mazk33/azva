@@ -1,4 +1,11 @@
-import { Masterdata, ProcessDetails, ResolvedInputs, ProcessCalculations, ScenarioToggles, AutomationType } from "./types";
+import {
+  Masterdata,
+  ProcessDetails,
+  ResolvedInputs,
+  ProcessCalculations,
+  ScenarioToggles,
+  AutomationType,
+} from "./types";
 
 /**
  * Helpers
@@ -28,9 +35,13 @@ function errorReductionFactor(type: AutomationType, md: Masterdata): number {
   return md.getNumber("error_reduction_ML", 0.7);
 }
 
-function integrationScore(integration: string | undefined, md: Masterdata): number {
+function integrationScore(
+  integration: string | undefined,
+  md: Masterdata,
+): number {
   if (integration === "Y") return md.getNumber("integration_score_Y", 100);
-  if (integration === "Partial") return md.getNumber("integration_score_Partial", 60);
+  if (integration === "Partial")
+    return md.getNumber("integration_score_Partial", 60);
   return md.getNumber("integration_score_N", 20);
 }
 
@@ -42,7 +53,11 @@ function integrationScore(integration: string | undefined, md: Masterdata): numb
  *  - uplift digitization (0-100)
  *  - uplift integration score
  */
-export function feasibilityScore(process: ProcessDetails, resolved: ResolvedInputs, md: Masterdata): number {
+export function feasibilityScore(
+  process: ProcessDetails,
+  resolved: ResolvedInputs,
+  md: Masterdata,
+): number {
   const wj = md.getNumber("w_judgment", 0.3);
   const we = md.getNumber("w_exception", 0.2);
   const wd = md.getNumber("w_digitization", 0.3);
@@ -50,17 +65,28 @@ export function feasibilityScore(process: ProcessDetails, resolved: ResolvedInpu
 
   const judgment = clamp(n0(process.judgment_pct, 0), 0, 100);
   const exception = clamp(resolved.res_exception_pct, 0, 100);
-  const digitization = clamp(n0(process.digitization, md.getNumber("default_digitization", 60)), 0, 100);
+  const digitization = clamp(
+    n0(process.digitization, md.getNumber("default_digitization", 60)),
+    0,
+    100,
+  );
   const integ = integrationScore(process.integration_ready, md);
 
-  const score = (100 - judgment) * wj + (100 - exception) * we + digitization * wd + integ * wi;
+  const score =
+    (100 - judgment) * wj +
+    (100 - exception) * we +
+    digitization * wd +
+    integ * wi;
   return clamp(Math.round(score), 0, 100);
 }
 
 /**
  * Value score (0-100) based on BANKABLE annual_value (not optional), scaled by value_low/value_high.
  */
-export function valueScore(bankableAnnualValue: number, md: Masterdata): number {
+export function valueScore(
+  bankableAnnualValue: number,
+  md: Masterdata,
+): number {
   const low = md.getNumber("value_low", 100000);
   const high = md.getNumber("value_high", 2000000);
   const v = bankableAnnualValue;
@@ -80,7 +106,7 @@ export function roiScoreNetBlended(
   runAnnual: number,
   coreAnnualValue: number,
   optionalAnnualValue: number,
-  md: Masterdata
+  md: Masterdata,
 ): number {
   const best = md.getNumber("payback_best", 0.5);
   const worst = md.getNumber("payback_worst", 3);
@@ -99,7 +125,8 @@ export function roiScoreNetBlended(
     return clamp(Math.round(((worst - p) / (worst - best)) * 100), 0, 100);
   };
 
-  const sCore = pbCore === null && pbOpt === null ? 0 : scoreFromPayback(pbCore);
+  const sCore =
+    pbCore === null && pbOpt === null ? 0 : scoreFromPayback(pbCore);
   const sOpt = pbCore === null && pbOpt === null ? 0 : scoreFromPayback(pbOpt);
 
   // If both net benefits <=0, return 0.
@@ -127,13 +154,14 @@ export function calculateProcess(
   resolved: ResolvedInputs,
   md: Masterdata,
   toggles: ScenarioToggles,
-  bankableFirstAci = true
+  bankableFirstAci = true,
 ): ProcessCalculations {
   const volume = n0(process.volume, 0); // monthly assumption
   const annual_txn = Math.max(0, volume * 12);
 
   const fte = n0(process.fte_count, 0);
-  const labor_cost_annual = fte * resolved.res_salary_annual * (1 + resolved.res_benefits_pct / 100);
+  const labor_cost_annual =
+    fte * resolved.res_salary_annual * (1 + resolved.res_benefits_pct / 100);
   const cost_per_txn = annual_txn > 0 ? labor_cost_annual / annual_txn : 0;
 
   const eff = efficiencyFactor(resolved.res_automation_type, md);
@@ -152,8 +180,8 @@ export function calculateProcess(
     crit >= 5
       ? md.getNumber("error_cap_pct_c5", 1.0)
       : crit >= 4
-      ? md.getNumber("error_cap_pct_c4", 0.5)
-      : md.getNumber("error_cap_pct_c1_3", 0.25);
+        ? md.getNumber("error_cap_pct_c4", 0.5)
+        : md.getNumber("error_cap_pct_c1_3", 0.25);
 
   const cap_val = capPct * annual_labor_savings;
   const annual_error_savings = Math.min(raw_error, cap_val);
@@ -180,8 +208,14 @@ export function calculateProcess(
 
   // Net payback uses OPTIONAL annual value (scenario) as configured; this matches your dashboard scenario behavior.
   const net_benefit = annual_value_optional - resolved.res_support_cost_annual;
-  const payback_years = resolved.res_impl_cost > 0 && net_benefit > 0 ? resolved.res_impl_cost / net_benefit : null;
-  const roi_pct = resolved.res_impl_cost > 0 && net_benefit > 0 ? (net_benefit / resolved.res_impl_cost) * 100 : null;
+  const payback_years =
+    resolved.res_impl_cost > 0 && net_benefit > 0
+      ? resolved.res_impl_cost / net_benefit
+      : null;
+  const roi_pct =
+    resolved.res_impl_cost > 0 && net_benefit > 0
+      ? (net_benefit / resolved.res_impl_cost) * 100
+      : null;
 
   const feas = feasibilityScore(process, resolved, md);
   const vScore = valueScore(annual_value_bankable, md);
@@ -191,14 +225,18 @@ export function calculateProcess(
     resolved.res_support_cost_annual,
     annual_value_bankable,
     annual_value_optional,
-    md
+    md,
   );
 
   const wf = md.getNumber("w_feasibility", 0.4);
   const wv = md.getNumber("w_value", 0.35);
   const wr = md.getNumber("w_roi", 0.25);
 
-  const process_aci = clamp(Math.round(feas * wf + vScore * wv + rScore * wr), 0, 100);
+  const process_aci = clamp(
+    Math.round(feas * wf + vScore * wv + rScore * wr),
+    0,
+    100,
+  );
 
   return {
     annual_txn,

@@ -1,0 +1,2 @@
+company_id,company_name,assessment_date,assessor,region_name,public_consent,salary_annual,benefits_pct,exception_pct,error_cost_per_txn,automation_type,auto_coverage_pct,impl_cost,support_cost_annual,impl_time_weeks,data_source,overall_input_confidence,include_error_savings,include_attrition_savings,note
+1312.0,DemoCo,2025-12-18 00:00:00,Maz,Offshore,N,85000.0,28.0,6.0,20.0,RPA,65.0,35000.0,6000.0,10.0,Demo inputs,Medium,Y,Y,Demo baseline assumptions

@@ -1,0 +1,56 @@
+{
+  "source": "AZVA | PRIZM.xlsx",
+  "sheets": {
+    "Company Profile": {
+      "file": "company-profile.csv",
+      "rows": 1,
+      "columns": 20,
+      "formula_cells": 0
+    },
+    "Department Defaults": {
+      "file": "department-defaults.csv",
+      "rows": 1,
+      "columns": 12,
+      "formula_cells": 0
+    },
+    "Process Details": {
+      "file": "process-details.csv",
+      "rows": 3,
+      "columns": 25,
+      "formula_cells": 0
+    },
+    "Resolved Inputs": {
+      "file": "resolved-inputs.csv",
+      "rows": 3,
+      "columns": 13,
+      "formula_cells": 1645
+    },
+    "Calculations": {
+      "file": "calculations.csv",
+      "rows": 3,
+      "columns": 37,
+      "formula_cells": 5215
+    },
+    "Department Rollup": {
+      "file": "department-rollup.csv",
+      "rows": 3,
+      "columns": 6,
+      "formula_cells": 599
+    },
+    "Company Summary": {
+      "file": "company-summary.csv",
+      "rows": 3,
+      "columns": 19,
+      "formula_cells": 11
+    },
+    "Masterdata": {
+      "file": "masterdata.csv",
+      "rows": 42,
+      "columns": 7,
+      "formula_cells": 0
+    }
+  },
+  "notes": [
+    "CSV values are the workbook's stored calculation results. The source originated in Google Sheets and some formulas use Excel compatibility wrappers."
+  ]
+}

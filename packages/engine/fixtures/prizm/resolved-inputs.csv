@@ -1,0 +1,4 @@
+company_id,department,process_id,process_name,res_salary_annual,res_benefits_pct,res_exception_pct,res_error_cost_per_txn,res_automation_type,res_auto_coverage_pct,res_impl_cost,res_support_cost_annual,res_impl_time_weeks
+1312,Finance,FIN-001,Account Reconciliation,90000,30,7,18,HIL,55,50000,9000,12
+1312,Customer Support,CS-001,Ticket Intake & Categorization,85000,28,12,5,RPA,85,35000,7000,8
+1312,Sales,SAL-002,Sales Order Entry,85000,28,10,12,RPA,75,40000,8000,9

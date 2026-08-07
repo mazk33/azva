@@ -5,7 +5,8 @@
 export type AutomationType = "RPA" | "HIL" | "ML";
 export type IntegrationReady = "Y" | "Partial" | "N";
 
-export type EvidenceSourceType = "baseline" | "user" | "system_extract" | "estimate";
+export type EvidenceSourceType =
+  "baseline" | "user" | "system_extract" | "estimate";
 
 export interface EvidenceField {
   source: EvidenceSourceType;
@@ -15,20 +16,20 @@ export interface EvidenceField {
 export type EvidenceMap = Record<string, EvidenceField>;
 
 export interface CompanyProfile {
-  company_id: string;           // "1312"
+  company_id: string; // "1312"
   company_name: string;
-  assessment_date?: string;     // ISO
+  assessment_date?: string; // ISO
   assessor?: string;
   region_name?: string;
   public_consent?: boolean;
 
   // company-level defaults (optional)
   salary_annual?: number;
-  benefits_pct?: number;        // 0-100
-  exception_pct?: number;       // 0-100
+  benefits_pct?: number; // 0-100
+  exception_pct?: number; // 0-100
   error_cost_per_txn?: number;
   automation_type?: AutomationType;
-  auto_coverage_pct?: number;   // 0-100
+  auto_coverage_pct?: number; // 0-100
   impl_cost?: number;
   support_cost_annual?: number;
   impl_time_weeks?: number;
@@ -45,11 +46,11 @@ export interface DepartmentDefaults {
   company_id: string;
   department: string;
   salary_annual?: number;
-  benefits_pct?: number;        // 0-100
-  exception_pct?: number;       // 0-100
+  benefits_pct?: number; // 0-100
+  exception_pct?: number; // 0-100
   error_cost_per_txn?: number;
   automation_type?: AutomationType;
-  auto_coverage_pct?: number;   // 0-100
+  auto_coverage_pct?: number; // 0-100
   impl_cost?: number;
   support_cost_annual?: number;
   impl_time_weeks?: number;
@@ -58,27 +59,27 @@ export interface DepartmentDefaults {
 export interface ProcessDetails {
   company_id: string;
   department: string;
-  process_id: string;           // FIN-001
+  process_id: string; // FIN-001
   process_name: string;
 
   process_category?: string;
-  criticality?: number;         // 1-5
-  volume?: number;              // monthly assumed in current model
-  frequency?: string;           // e.g. Monthly
+  criticality?: number; // 1-5
+  volume?: number; // monthly assumed in current model
+  frequency?: string; // e.g. Monthly
   avg_time_min?: number;
   fte_count?: number;
 
-  judgment_pct?: number;        // 0-100
-  digitization?: number;        // 0-100
+  judgment_pct?: number; // 0-100
+  digitization?: number; // 0-100
   integration_ready?: IntegrationReady;
 
   // optional overrides (hierarchy)
   salary_annual?: number;
-  benefits_pct?: number;        // 0-100
-  exception_pct?: number;       // 0-100
+  benefits_pct?: number; // 0-100
+  exception_pct?: number; // 0-100
   error_cost_per_txn?: number;
   automation_type?: AutomationType;
-  auto_coverage_pct?: number;   // 0-100
+  auto_coverage_pct?: number; // 0-100
   impl_cost?: number;
   support_cost_annual?: number;
   impl_time_weeks?: number;
@@ -93,7 +94,7 @@ export interface ProcessDetails {
 export interface MasterdataItem {
   category?: string;
   parameter: string;
-  value: string;               // store raw; parse per parameter
+  value: string; // store raw; parse per parameter
   unit?: string;
   notes?: string;
 }
@@ -111,11 +112,11 @@ export interface ResolvedInputs {
   process_id: string;
 
   res_salary_annual: number;
-  res_benefits_pct: number;        // 0-100
-  res_exception_pct: number;       // 0-100
+  res_benefits_pct: number; // 0-100
+  res_exception_pct: number; // 0-100
   res_error_cost_per_txn: number;
   res_automation_type: AutomationType;
-  res_auto_coverage_pct: number;   // 0-100
+  res_auto_coverage_pct: number; // 0-100
   res_impl_cost: number;
   res_support_cost_annual: number;
   res_impl_time_weeks: number;
@@ -127,22 +128,22 @@ export interface ProcessCalculations {
   labor_cost_annual: number;
   cost_per_txn: number;
 
-  efficiency_gain_pct: number;     // 0-1
+  efficiency_gain_pct: number; // 0-1
   annual_labor_savings: number;
 
-  annual_error_savings: number;     // capped logic applied
+  annual_error_savings: number; // capped logic applied
   annual_attrition_savings: number; // optional module if enabled
 
-  annual_value_optional: number;    // scenario value (AD in your sheet)
-  annual_value: number;             // bankable/base value
+  annual_value_optional: number; // scenario value (AD in your sheet)
+  annual_value: number; // bankable/base value
 
-  payback_years: number | null;     // net, based on annual_value_optional - run (or base depending on policy)
+  payback_years: number | null; // net, based on annual_value_optional - run (or base depending on policy)
   roi_pct: number | null;
 
-  feasibility_score: number;        // 0-100
-  value_score: number;              // 0-100
-  roi_score: number;                // 0-100
-  process_aci: number;              // 0-100
+  feasibility_score: number; // 0-100
+  value_score: number; // 0-100
+  roi_score: number; // 0-100
+  process_aci: number; // 0-100
 }
 
 export interface ScenarioToggles {
@@ -154,9 +155,9 @@ export interface ScenarioToggles {
 export interface DepartmentRollup {
   department: string;
   process_count: number;
-  total_annual_value: number;       // base or scenario (choose)
-  weighted_aci_by_value: number;    // value-weighted
-  weighted_aci_by_labor?: number;   // optional
+  total_annual_value: number; // base or scenario (choose)
+  weighted_aci_by_value: number; // value-weighted
+  weighted_aci_by_labor?: number; // optional
 }
 
 export interface CompanyRollup {
@@ -172,10 +173,10 @@ export interface CompanyRollup {
 export interface ValuationInputs {
   ebitda0: number;
   multiple0: number;
-  tax_pct?: number;                // optional
+  tax_pct?: number; // optional
   horizon_years: number;
-  confidence_factor: number;       // derived from ACI mapping or user override
-  ramp: number[];                  // e.g. [0.4,0.8,1.0]
+  confidence_factor: number; // derived from ACI mapping or user override
+  ramp: number[]; // e.g. [0.4,0.8,1.0]
 }
 
 export interface ValuationYearRow {

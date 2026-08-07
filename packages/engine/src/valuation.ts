@@ -11,7 +11,7 @@ export function valuationBridge(
   inputs: ValuationInputs,
   bankableAnnualValue: number,
   implOneTime: number,
-  runAnnual: number
+  runAnnual: number,
 ): ValuationOutput {
   const ev_today = inputs.ebitda0 * inputs.multiple0;
 
@@ -28,7 +28,8 @@ export function valuationBridge(
 
     const incremental_ebitda_net = benefit - invest;
 
-    const ev_modeled = (inputs.ebitda0 + incremental_ebitda_net) * inputs.multiple0;
+    const ev_modeled =
+      (inputs.ebitda0 + incremental_ebitda_net) * inputs.multiple0;
     const delta_ev = ev_modeled - ev_today;
 
     cumInvest += invest;

@@ -1,0 +1,4 @@
+* @azva-consulting/prizm-maintainers
+/apps/web/supabase/migrations/ @azva-consulting/prizm-maintainers @azva-consulting/security
+/.github/workflows/ @azva-consulting/prizm-maintainers @azva-consulting/security
+/packages/engine/ @azva-consulting/prizm-maintainers

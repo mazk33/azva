@@ -1,0 +1,4 @@
+company_id,department,process_count,total_annual_value,weighted_aci_by_value,weighted_aci_by_labor
+1312,Customer Support,1,332928,67,67
+,Finance,1,111780,,
+,Sales,1,261120,64,64

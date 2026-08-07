@@ -1,4 +1,12 @@
-import { AutomationType, CompanyProfile, DepartmentDefaults, IntegrationReady, Masterdata, ProcessDetails, ResolvedInputs } from "./types";
+import {
+  AutomationType,
+  CompanyProfile,
+  DepartmentDefaults,
+  IntegrationReady,
+  Masterdata,
+  ProcessDetails,
+  ResolvedInputs,
+} from "./types";
 
 function pickNumber(v: any): number | null {
   if (v === undefined || v === null) return null;
@@ -25,7 +33,7 @@ export function resolveInputs(
   process: ProcessDetails,
   company: CompanyProfile,
   deptDefaultsByDept: Map<string, DepartmentDefaults>,
-  masterdata: Masterdata
+  masterdata: Masterdata,
 ): ResolvedInputs {
   const dept = process.department;
   const deptDefaults = deptDefaultsByDept.get(dept);
