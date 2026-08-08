@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="theme-color" content="#102522">
+  <title>Young Professionals Summit '26 | A note from Mazhar</title>
+  <style>
+    :root {
+      --ink: #102522;
+      --deep: #183a34;
+      --green: #2e6457;
+      --copper: #b96f45;
+      --sand: #e9d9c4;
+      --paper: #f7f3eb;
+      --white: #fffdf8;
+      --muted: #64726d;
+      --line: rgba(16, 37, 34, .14);
+      --shadow: 0 24px 72px rgba(14, 36, 32, .10);
+      --serif: Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, serif;
+      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--copper); outline-offset: 4px; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { margin: 0 0 18px; color: var(--copper); font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .display { margin: 0; font: 500 clamp(3rem, 9vw, 7.4rem)/.92 var(--serif); letter-spacing: -.055em; }
+    h2 { margin: 0; font: 500 clamp(2.1rem, 5.5vw, 4.8rem)/1 var(--serif); letter-spacing: -.045em; }
+    h3 { margin: 0; font: 600 clamp(1.45rem, 3vw, 2.15rem)/1.15 var(--serif); }
+    p { margin: 0; }
+
+    .hero { position: relative; min-height: 94svh; overflow: hidden; color: var(--white); background: var(--ink); display: grid; align-items: end; }
+    .hero::before { content: ""; position: absolute; width: 58vw; height: 58vw; min-width: 520px; min-height: 520px; right: -19vw; top: -24vw; border: 1px solid rgba(233,217,196,.25); border-radius: 50%; box-shadow: 0 0 0 7vw rgba(233,217,196,.035), 0 0 0 14vw rgba(233,217,196,.025); }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(115deg, transparent 40%, rgba(185,111,69,.16)); clip-path: polygon(26% 100%, 100% 0, 100% 100%); }
+    .hero-inner { position: relative; z-index: 1; padding: clamp(56px, 8vw, 108px) 0; }
+    .hero .eyebrow { color: var(--sand); }
+    .hero h1 span { color: var(--sand); }
+    .hero-copy { max-width: 690px; margin-top: 36px; font-size: clamp(1.05rem, 2vw, 1.32rem); color: rgba(255,253,248,.78); }
+    .hero-copy strong { color: var(--white); }
+    .scroll-mark { display: inline-flex; margin-top: 46px; gap: 10px; align-items: center; color: var(--sand); text-decoration: none; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+    section { padding: clamp(82px, 12vw, 150px) 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .78fr); gap: clamp(44px, 8vw, 110px); align-items: start; }
+    .verse-card { position: relative; padding: clamp(34px, 6vw, 68px); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .verse-card::before { content: "28:77"; display: block; margin-bottom: 36px; color: var(--copper); font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
+    blockquote { margin: 0; font: 500 clamp(1.65rem, 3.2vw, 2.8rem)/1.25 var(--serif); letter-spacing: -.025em; }
+    .reference { display: inline-block; margin-top: 28px; color: var(--green); font-weight: 800; text-underline-offset: 5px; }
+    .thesis { align-self: center; font: 500 clamp(1.5rem, 3vw, 2.35rem)/1.3 var(--serif); }
+
+    .five { color: var(--white); background: var(--deep); }
+    .five .eyebrow { color: var(--sand); }
+    .advice-list { margin-top: 58px; border-top: 1px solid rgba(255,255,255,.18); }
+    .advice { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.18); align-items: baseline; }
+    .num { color: var(--copper); font-weight: 800; letter-spacing: .08em; }
+    .advice p { font: 500 clamp(1.25rem, 3.1vw, 2.35rem)/1.18 var(--serif); }
+
+    .career-intro { max-width: 730px; margin-top: 42px; font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); }
+    .career-intro strong { color: var(--ink); }
+    .principles { margin-top: 62px; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .principle { min-height: 230px; padding: 36px; background: rgba(255,255,255,.3); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .principle:last-child { grid-column: span 2; }
+    .principle p { margin-top: 12px; color: var(--muted); font-size: 1.05rem; }
+    .first-job { margin-top: 62px; padding: clamp(34px, 5vw, 58px); background: var(--sand); }
+    .first-job p { margin-top: 20px; font-size: clamp(1.05rem, 2vw, 1.28rem); }
+
+    .faith { position: relative; overflow: hidden; color: var(--white); background: var(--ink); }
+    .faith::after { content: ""; position: absolute; width: 520px; height: 520px; right: -280px; bottom: -270px; border: 80px solid rgba(185,111,69,.14); transform: rotate(30deg); }
+    .faith .eyebrow { color: var(--sand); }
+    .faith-copy { max-width: 760px; margin-top: 38px; font-size: clamp(1.2rem, 2.4vw, 1.65rem); color: rgba(255,253,248,.72); }
+    .faith-copy strong { color: var(--white); }
+    .cadence { margin-top: 28px; color: var(--white); font: 500 clamp(1.45rem, 3vw, 2.3rem)/1.4 var(--serif); }
+    .action-heading { margin-top: 80px; }
+    .rof-intro { max-width: 740px; margin-top: 18px; color: rgba(255,253,248,.7); }
+    .action-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+    .action-card { display: flex; min-height: 190px; flex-direction: column; justify-content: space-between; padding: 30px; color: var(--ink); background: var(--white); text-decoration: none; transition: transform .2s ease, background .2s ease; }
+    .action-card:hover { transform: translateY(-4px); background: var(--sand); }
+    .action-card .arrow { color: var(--copper); font-size: 1.4rem; }
+    .connect { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 12px 22px; border: 1px solid rgba(255,255,255,.34); color: var(--white); text-decoration: none; font-weight: 800; }
+    .button.primary { color: var(--ink); background: var(--copper); border-color: var(--copper); }
+
+    .signoff { text-align: center; }
+    .signoff h2 { max-width: 820px; margin: 0 auto; }
+    .blessing { max-width: 640px; margin: 28px auto 0; color: var(--muted); font-size: 1.15rem; }
+    .signature { margin-top: 44px; font: 500 2rem/1 var(--serif); }
+    .footprint { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 24px; }
+    .footprint a { color: var(--green); font-weight: 800; text-underline-offset: 5px; }
+    .event { margin-top: 18px; color: var(--muted); font-size: .86rem; }
+    .save { margin-top: 70px; padding: 34px; border: 1px solid var(--line); background: var(--white); }
+    .save p { font: 500 1.45rem/1.25 var(--serif); }
+    .save a { display: inline-block; margin-top: 16px; color: var(--copper); font-weight: 900; text-underline-offset: 6px; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .76rem; }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      .hero { min-height: 86svh; }
+      .section-grid, .action-grid { grid-template-columns: 1fr; }
+      .advice { grid-template-columns: 48px 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      .principle:last-child { grid-column: auto; }
+      .principle { min-height: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .action-card { transition: none; } }
+    @media print { .hero { min-height: auto; } .scroll-mark { display: none; } section { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <!--
+    HIDDEN PAGE: keep this route out of the site's header, footer, menus and sitemap.
+    The noindex directives above discourage indexing, but do not provide access control.
+
+    LINK PLACEHOLDERS: replace values in PAGE_LINKS only. Do not edit the markup below.
+  -->
+  <header class="hero" id="top">
+    <div class="shell hero-inner">
+      <p class="eyebrow">Young Professionals Summit '26 · August 8, 2026</p>
+      <h1 class="display">Assalamu Alaikum<br><span>wa Rahmatullahi</span><br>wa Barakatuh</h1>
+      <p class="hero-copy"><strong>You showed up. That already matters.</strong><br>There are easier ways to spend a Saturday. You chose to invest in your future - <strong>may Allah put barakah in that choice.</strong></p>
+      <a class="scroll-mark" href="#success">Read the note <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="success">
+      <div class="shell">
+        <p class="eyebrow">Success. Defined differently.</p>
+        <div class="section-grid">
+          <div class="verse-card">
+            <blockquote>“But seek, through what Allah has given you, the home of the Hereafter; and do not forget your share of the world.”</blockquote>
+            <a class="reference" data-link="quran" href="#">Qur'an 28:77 ↗</a>
+          </div>
+          <p class="thesis">Build for this world. But know what you're ultimately building for.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="five">
+      <div class="shell">
+        <p class="eyebrow">A note to my younger self</p>
+        <h2>5 things I'd tell my 19-year-old self</h2>
+        <div class="advice-list">
+          <div class="advice"><span class="num">01</span><p>Don't outsource your thinking. Especially to AI.</p></div>
+          <div class="advice"><span class="num">02</span><p>Optimize for learning before optimizing for earning.</p></div>
+          <div class="advice"><span class="num">03</span><p>Build relationships before you need them.</p></div>
+          <div class="advice"><span class="num">04</span><p>Your reputation compounds. Start early.</p></div>
+          <div class="advice"><span class="num">05</span><p>Never let your ambition become bigger than your faith.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <p class="eyebrow">Career advice that might age well</p>
+        <h2>Don't chase relevance.</h2>
+        <p class="career-intro">AI changed this year. It'll change again. And again.<br><br>Trying to stay <strong>relevant</strong> keeps you permanently catching up. Instead, build things that survive the next technology shift.</p>
+        <div class="principles">
+          <article class="principle"><h3>Learn how to think.</h3><p>Tools change. Judgment travels.</p></article>
+          <article class="principle"><h3>Learn how to learn.</h3><p>Your next important skill probably doesn't exist yet.</p></article>
+          <article class="principle"><h3>Create proof, not promises.</h3><p>Build. Ship. Volunteer. Solve something real.</p></article>
+          <article class="principle"><h3>Build genuine relationships.</h3><p>Your network isn't a contact list. It's people who trust you.</p></article>
+          <article class="principle"><h3>Earn a reputation.</h3><p>Be the person people want in the room when something matters.</p></article>
+        </div>
+        <div class="first-job">
+          <h3>And about that first job...</h3>
+          <p>Don't obsess over finding the perfect one.</p>
+          <p><strong>Go where you'll learn. Do real things. Meet good people. Earn trust.</strong></p>
+          <p>Each good move should give you <strong>more choices for the next one.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faith">
+      <div class="shell">
+        <p class="eyebrow">One more thing</p>
+        <h2>Your faith belongs at work.</h2>
+        <p class="faith-copy"><strong>Islam isn't something you leave at home when you start your career.</strong></p>
+        <p class="cadence">It shapes how you earn.<br>How you lead.<br>How you treat people.<br>What you refuse to compromise.<br>And ultimately, how you define success.</p>
+
+        <h3 class="action-heading">Want to put that into action?</h3>
+        <p class="rof-intro"><strong>Rays of Faith</strong> is building educational, technology and community initiatives - with opportunities for young professionals to <strong>volunteer, contribute and gain real experience.</strong></p>
+        <div class="action-grid">
+          <a class="action-card" data-link="whatsapp" href="#"><span><h3>I want to volunteer</h3><p>Tell us what you're good at - or what you'd like to become good at.</p></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="action-card" data-link="atheismCourse" href="#"><span><h3>I'm interested in the upcoming Atheism course</h3><p>Understand the questions. Strengthen the foundations. Learn to engage thoughtfully.</p></span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="connect" aria-label="Connect with Rays of Faith">
+          <a class="button primary" data-link="whatsapp" href="#">WhatsApp →</a>
+          <a class="button" data-link="email" href="#">Email →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="signoff">
+      <div class="shell">
+        <h2>Keep building. Keep learning. Keep your compass.</h2>
+        <p class="blessing">May Allah grant you success that is good for you in this life and the next.</p>
+        <p class="signature">Mazhar Khan</p>
+        <nav class="footprint" aria-label="Mazhar Khan's organizations">
+          <a data-link="azva" href="#">AZVA</a><span>·</span>
+          <a data-link="homeTeam" href="#">HomeTeam Network</a><span>·</span>
+          <a data-link="raysOfFaith" href="#">Rays of Faith</a><span>·</span>
+          <a data-link="mazali" href="#">Mazali</a>
+        </nav>
+        <p class="event">Young Professionals Summit '26 · August 8, 2026</p>
+        <div class="save">
+          <p>This link might disappear. The advice doesn't have to.</p>
+          <a href="./young-professionals-summit-26.pdf" download>↓ Keep a PDF copy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell">A private event note · Shared by direct link</div></footer>
+
+  <script>
+    // ============================================================
+    // CONFIRM THESE LINKS BEFORE PUBLISHING
+    // Keep the WhatsApp message URL-encoded when inserting it into
+    // https://wa.me/PHONE?text=ENCODED_MESSAGE
+    // ============================================================
+    const PAGE_LINKS = {
+      quran: "https://quran.com/al-qasas/77",
+      azva: "https://www.azva.us",
+      homeTeam: "https://www.hometeamlive.com",
+      raysOfFaith: "https://www.theraysoffaith.org",
+      mazali: "https://www.instagram.com/mazalipune",
+      whatsapp: "https://wa.me/19197984230?text=Assalamu%20Alaikum%21%20I%20met%20Mazhar%20at%20the%20Young%20Professionals%20Summit%20%2726.%20I%27d%20like%20to%20connect%20with%20Rays%20of%20Faith.%20I%27m%20interested%20in%3A%20%5Bvolunteering%20%2F%20the%20atheism%20course%20%2F%20both%5D.%20A%20little%20about%20me%3A%20______.",
+      email: "mailto:info@theraysoffaith.com?subject=Young%20Professionals%20Summit%20%2726%20%E2%80%94%20Rays%20of%20Faith&body=Assalamu%20Alaikum%21%0A%0AI%20met%20Mazhar%20at%20the%20Young%20Professionals%20Summit%20%2726.%20I%27d%20like%20to%20connect%20with%20Rays%20of%20Faith.%0A%0AI%27m%20interested%20in%3A%20%5Bvolunteering%20%2F%20the%20atheism%20course%20%2F%20both%5D.%0A%0AA%20little%20about%20me%3A%20______.",
+      atheismCourse: "https://docs.google.com/forms/d/e/1FAIpQLSexaI_ZAxkg54IdvvKgG0QxO5aYShGWrRt1EBbt76pw-Nx9QQ/viewform"
+    };
+
+    document.querySelectorAll("[data-link]").forEach((anchor) => {
+      const url = PAGE_LINKS[anchor.dataset.link];
+      if (url && !url.startsWith("__CONFIRM_")) {
+        anchor.href = url;
+        if (/^https?:/i.test(url)) {
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+        }
+      } else {
+        anchor.setAttribute("aria-disabled", "true");
+        anchor.title = "Link pending confirmation";
+        anchor.addEventListener("click", (event) => event.preventDefault());
+      }
+    });
+  </script>
+</body>
+</html>
